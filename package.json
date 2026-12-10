@@ -1,0 +1,15 @@
+{
+  "name": "incidentiq",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IncidentIQ — Production Incident Investigation and Correlation Platform",
+  "scripts": {
+    "dev": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "start": "npm --prefix server start",
+    "build:client": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "install:server": "npm --prefix server install",
+    "install:client": "npm --prefix client install"
+  }
+}
