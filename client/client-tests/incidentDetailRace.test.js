@@ -155,6 +155,25 @@ test('stale request failure does not overwrite error or clear loading state', as
   assert.equal(state.loading, false);
 });
 
+test('latest request failure calls onError and clears loading state', async () => {
+  const guard = createRequestGuard();
+  const state = createMockWorkspaceState();
+
+  const incReject = createDeferred();
+  const tlPending = createDeferred();
+  const latestRun = startWorkspaceLoad(guard, state, incReject.promise, tlPending.promise);
+  const error = new Error('Latest request failed');
+
+  incReject.reject(error);
+  const committed = await latestRun;
+
+  assert.equal(committed, false);
+  assert.equal(state.error, error);
+  assert.equal(state.errorCount, 1);
+  assert.equal(state.loading, false);
+  assert.equal(state.finishCount, 1);
+});
+
 test('invalidated request (cleanup/unmount) does not update incident, timeline, error, or loading state', async () => {
   const guard = createRequestGuard();
   const state = createMockWorkspaceState();
